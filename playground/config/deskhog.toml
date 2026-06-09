@@ -1,0 +1,26 @@
+[screen]
+width = 320
+height = 170
+scale = 3
+title = "DeskHog Playground"
+
+[program]
+cmd = "bun run examples/hello/main.ts"
+cwd = "../.."
+
+[input]
+up = "ArrowUp"
+down = "ArrowDown"
+left = "ArrowLeft"
+right = "ArrowRight"
+select = "Enter"
+back = "Backspace"
+a = "z"
+b = "x"
+menu = "Escape"
+
+[io]
+screen_mode = "image-file"
+framebuffer = "/tmp/deskhog-playground-frame.svg"
+refresh_ms = 100
+port = 8789

@@ -1,0 +1,26 @@
+[screen]
+width = 320
+height = 240
+scale = 2
+title = "PagerOS Playground"
+
+[program]
+cmd = "bun run examples/hello/main.ts"
+cwd = "../.."
+
+[input]
+up = "ArrowUp"
+down = "ArrowDown"
+left = "ArrowLeft"
+right = "ArrowRight"
+select = "Enter"
+back = "Backspace"
+a = "z"
+b = "x"
+menu = "Escape"
+
+[io]
+screen_mode = "image-file"
+framebuffer = "/tmp/pageros-playground-frame.svg"
+refresh_ms = 100
+port = 8787

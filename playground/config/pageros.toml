@@ -1,0 +1,24 @@
+[screen]
+width = 320
+height = 240
+scale = 3
+title = "PagerOS"
+
+[program]
+cmd = "bun run examples/hello/main.ts"
+cwd = "../.."
+
+[input]
+up = "w"
+down = "s"
+left = "a"
+right = "d"
+select = "j"
+back = "k"
+menu = "Escape"
+
+[io]
+screen_mode = "image-file"
+framebuffer = "/tmp/pageros-frame.svg"
+refresh_ms = 100
+port = 8788

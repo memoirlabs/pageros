@@ -1,0 +1,16 @@
+{
+  "name": "pageros",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "playground": "bun run playground/src/main.ts",
+    "demo": "bun run playground/src/main.ts run playground/config/default.toml",
+    "check": "bun build playground/src/main.ts examples/hello/main.ts --outdir /tmp/pageros-check --target bun"
+  },
+  "bin": {
+    "pager-playground": "playground/src/main.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  }
+}
