@@ -1,4 +1,8 @@
-# Playground
+# Legacy Bun Playground
+
+This document describes the first Bun proof-of-concept runner, now located at `experiments/legacy-bun-playground`.
+
+The current default local device simulator is `apps/go-device-sim`.
 
 The playground is intentionally small. It is a configurable fake device shell, not an ESP32 emulator.
 
@@ -12,7 +16,8 @@ It does four things:
 ## Command
 
 ```sh
-bun run playground run path/to/config.toml
+cd experiments/legacy-bun-playground
+bun run playground run playground/config/default.toml
 ```
 
 ## Config

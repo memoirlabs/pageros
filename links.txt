@@ -1,0 +1,16 @@
+https://rustc-dev-guide.rust-lang.org/
+https://github.com/rust-lang/rust#installing-from-source
+https://docs.rust-embedded.org/book/intro/tooling.html
+https://docs.espressif.com/projects/rust/no_std-training/
+https://github.com/esp-rs/esp-rust-board
+https://github.com/esp-rs/awesome-esp-rust
+https://github.com/rust-embedded/awesome-embedded-rust
+https://github.com/embassy-rs/embassy
+https://embassy.dev/book/
+https://embassy.dev/
+https://github.com/esp-rs/rust
+https://docs.espressif.com/projects/rust/book/
+https://github.com/melastmohican/rust-rpico2-embassy-examples
+https://github.com/topics/embedded-rust
+https://docs.espressif.com/projects/arduino-esp32/en/latest/
+https://github.com/youcef-islam/ESP32-Desktop-Monitor

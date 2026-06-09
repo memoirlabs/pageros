@@ -1,5 +1,5 @@
 {
-  "name": "pageros",
+  "name": "pageros-legacy-bun-playground",
   "private": true,
   "type": "module",
   "scripts": {

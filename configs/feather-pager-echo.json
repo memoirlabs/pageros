@@ -1,0 +1,93 @@
+{
+  "name": "ESP32 Feather Pager + Echo App",
+  "board": {
+    "width": 420,
+    "height": 720,
+    "color": "#24515f"
+  },
+  "screen": {
+    "x": 50,
+    "y": 86,
+    "width": 320,
+    "height": 240,
+    "color": "#071014"
+  },
+  "buttons": [
+    {
+      "name": "up",
+      "label": "UP",
+      "key": "ArrowUp",
+      "x": 210,
+      "y": 406,
+      "r": 24
+    },
+    {
+      "name": "down",
+      "label": "DN",
+      "key": "ArrowDown",
+      "x": 210,
+      "y": 502,
+      "r": 24
+    },
+    {
+      "name": "left",
+      "label": "LT",
+      "key": "ArrowLeft",
+      "x": 162,
+      "y": 454,
+      "r": 24
+    },
+    {
+      "name": "right",
+      "label": "RT",
+      "key": "ArrowRight",
+      "x": 258,
+      "y": 454,
+      "r": 24
+    },
+    {
+      "name": "select",
+      "label": "OK",
+      "key": "Enter",
+      "x": 210,
+      "y": 454,
+      "r": 26
+    },
+    {
+      "name": "back",
+      "label": "BK",
+      "key": "Backspace",
+      "x": 126,
+      "y": 610,
+      "r": 30
+    },
+    {
+      "name": "menu",
+      "label": "MN",
+      "key": "Escape",
+      "x": 294,
+      "y": 610,
+      "r": 30
+    },
+    {
+      "name": "a",
+      "label": "A",
+      "key": "z",
+      "x": 150,
+      "y": 552,
+      "r": 24
+    },
+    {
+      "name": "b",
+      "label": "B",
+      "key": "x",
+      "x": 270,
+      "y": 552,
+      "r": 24
+    }
+  ],
+  "program": {
+    "cmd": "go run ./examples/echo-buttons",
+    "cwd": "../apps/go-device-sim"
+  }
+}

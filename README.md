@@ -1,67 +1,100 @@
 # PagerOS
 
-This repo is for two related things:
+This is a monorepo for PagerOS, simulator/workbench experiments, firmware research, and local device tooling.
 
-- `pageros/`: the actual PagerOS work, when we are ready for it.
-- `playground/`: a dumb desktop fake device runner for quick software/UI experiments.
+Start with [ARCHITECTURE.md](./ARCHITECTURE.md) for the full plan: host simulation, TinyGo-style WASM simulation, Wokwi/QEMU real firmware execution, and the future desktop workbench.
 
-The playground does not emulate ESP32 hardware. It opens a small browser-based fake screen, starts whatever command a config file says to run, and maps keyboard input into simple button events.
+## Layout
 
-## Quick Start
+```txt
+apps/
+  go-device-sim/
+    Plain-Go local fake device environment.
 
-```sh
-bun run demo
+configs/
+  feather-pager.json
+    Editable device config for the local simulator.
+
+pageros/
+  Placeholder for the actual PagerOS source.
+
+rust/
+  Rust/PagerOS implementation track notes and future crates.
+
+research/
+  Notes on TinyGo, Wokwi, QEMU, Rust WASM, and simulator design.
+
+experiments/
+  legacy-bun-playground/
+    First Bun proof-of-concept runner, kept for reference.
+
+docs/
+  Older playground notes and supporting docs.
 ```
 
-Open the URL printed by the command, then press the mapped keys in the browser window.
+The root is intentionally not a Bun, Go, Rust, or Node workspace. Each track owns its own tooling.
 
-Default demo keys:
+## Current Default: Go Device Sim
+
+Run the local fake board:
+
+```sh
+cd apps/go-device-sim
+go run . --config ../../configs/feather-pager.json
+```
+
+Then open the printed URL, usually:
+
+```txt
+http://localhost:8790
+```
+
+The simulator renders a small board graphic, maps keyboard keys to buttons, tracks pressed state, and can pipe button events to a configured child process.
+
+Default keys:
 
 ```txt
 ArrowUp / ArrowDown / ArrowLeft / ArrowRight
 Enter
 Backspace
+Escape
 z
 x
-Escape
 ```
 
-## Run A Config
-
-```sh
-bun run playground run playground/config/default.toml
-```
-
-Configs are plain TOML. The important parts are:
-
-```toml
-[screen]
-width = 320
-height = 240
-scale = 2
-title = "My Fake Device"
-
-[program]
-cmd = "bun run examples/hello/main.ts"
-cwd = "../.."
-
-[input]
-up = "ArrowUp"
-down = "ArrowDown"
-select = "Enter"
-
-[io]
-screen_mode = "image-file"
-framebuffer = "/tmp/pageros-playground-frame.svg"
-refresh_ms = 100
-```
-
-When a key is pressed, the child process receives a line on stdin:
+Button events use this simple host-mode protocol:
 
 ```txt
-button down up
-button up up
 button down select
+button up select
 ```
 
-For screen output, the simplest mode is `image-file`: the child process repeatedly writes an image file, and the playground browser refreshes it.
+## Config
+
+Device configs are plain JSON for now so the Go prototype has no parser dependency.
+
+Example button:
+
+```json
+{
+  "name": "select",
+  "label": "OK",
+  "key": "Enter",
+  "x": 210,
+  "y": 454,
+  "r": 26
+}
+```
+
+Set `program.cmd` when you want the simulator to launch a process and send it button events over stdin.
+
+## Direction
+
+There are separate execution tracks:
+
+- `host`: fast local process simulation.
+- `wasm-sim`: TinyGo-style source-to-WASM simulation for PagerOS-style code.
+- `wokwi`: real ESP32 firmware simulation for `.bin`, `.elf`, and `.uf2` artifacts.
+- `qemu`: real ESP32 firmware execution/debugging through Espressif QEMU.
+
+The local board graphic and button mapping belong to our workbench. Real ESP32 firmware execution belongs to Wokwi/QEMU or another real emulator backend.
